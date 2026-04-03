@@ -3,6 +3,7 @@ import { DM_Sans } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "../contexts/LanguageContext";
 import { AppProvider } from "../contexts/AppContext";
+import { AuthProvider } from "../contexts/AuthContext";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -31,11 +32,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={dmSans.variable}>
-        <LanguageProvider>
-          <AppProvider>
-            {children}
-          </AppProvider>
-        </LanguageProvider>
+        <AuthProvider>
+          <LanguageProvider>
+            <AppProvider>
+              {children}
+            </AppProvider>
+          </LanguageProvider>
+        </AuthProvider>
       </body>
     </html>
   );

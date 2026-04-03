@@ -11,7 +11,11 @@ const countries: { code: Country; name: string; flag: string }[] = [
   { code: 'US', name: 'United States', flag: '🇺🇸' },
 ];
 
-export default function LandingPage() {
+interface LandingPageProps {
+  onSignIn: () => void;
+}
+
+export default function LandingPage({ onSignIn }: LandingPageProps) {
   const { t } = useLanguage();
   const { country, setCountry, countryInfo, setAppMode } = useApp();
 
@@ -121,11 +125,28 @@ export default function LandingPage() {
         </button>
       </div>
 
-      <div style={{ textAlign: 'center', padding: '16px', background: 'var(--color-surface)', borderRadius: '12px' }}>
+      <div style={{ textAlign: 'center', padding: '16px', background: 'var(--color-surface)', borderRadius: '12px', marginBottom: '16px' }}>
         <p style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', margin: 0 }}>
           🔒 {t('privacy.notice')}
         </p>
       </div>
+
+      <button
+        onClick={onSignIn}
+        style={{
+          width: '100%',
+          padding: '16px',
+          borderRadius: '12px',
+          border: '2px solid var(--color-primary)',
+          background: 'var(--color-primary)',
+          color: 'white',
+          cursor: 'pointer',
+          fontSize: '1rem',
+          fontWeight: 600,
+        }}
+      >
+        Sign In (Gmail / Facebook)
+      </button>
     </main>
   );
 }

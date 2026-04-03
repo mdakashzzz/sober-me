@@ -3,9 +3,11 @@
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useApp } from '../contexts/AppContext';
+import { useAuth } from '../contexts/AuthContext';
 import Header from '../components/Header';
 import BottomNav from '../components/BottomNav';
 import LandingPage from '../components/LandingPage';
+import SignInPage from '../components/SignInPage';
 import RecoveryDashboard from '../components/RecoveryDashboard';
 import HarmReductionHub from '../components/HarmReductionHub';
 
@@ -16,11 +18,21 @@ type ActiveSection = 'main' | 'encyclopedia' | 'exercise';
 
 export default function Home() {
   const { appMode } = useApp();
+  const { user } = useAuth();
   const [activeSection, setActiveSection] = useState<ActiveSection>('main');
+  const [showSignIn, setShowSignIn] = useState(false);
+
+  const handleSignInSuccess = () => {
+    setShowSignIn(false);
+  };
 
   const renderMainContent = () => {
+    if (showSignIn) {
+      return <SignInPage onBack={() => setShowSignIn(false)} />;
+    }
+
     if (appMode === 'none') {
-      return <LandingPage />;
+      return <LandingPage onSignIn={() => setShowSignIn(true)} />;
     }
 
     if (appMode === 'recovery') {
@@ -42,7 +54,9 @@ export default function Home() {
         {activeSection === 'encyclopedia' && <Encyclopedia />}
         {activeSection === 'exercise' && <ExerciseVault />}
       </main>
-      <BottomNav activeSection={activeSection} onSectionChange={setActiveSection} />
+      {appMode !== 'none' && !showSignIn && (
+        <BottomNav activeSection={activeSection} onSectionChange={setActiveSection} />
+      )}
     </>
   );
 }
