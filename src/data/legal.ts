@@ -6,6 +6,7 @@ export interface LegalInfo {
   status: LegalStatus;
   acts: string[];
   punishments: LegalPunishment[];
+  casualPunishment: string;
   suggestions: string[];
 }
 
@@ -21,26 +22,29 @@ export const legalData: Record<string, SubstanceLegal> = {
     BD: {
       status: 'illegal',
       acts: ['Narcotics Control Act 2018'],
+      casualPunishment: 'Up to 100g = 6mo–2yrs imprisonment. Over 1kg = 5–10yrs. Advice: Don\'t carry it; it\'s not worth the record.',
       punishments: [
         { quantity: 'Up to 100g (Personal Use)', punishment: '6 months to 2 years imprisonment' },
         { quantity: '100g to 1kg', punishment: '2 to 5 years imprisonment' },
         { quantity: 'Over 1kg (Commercial)', punishment: '5 to 10 years or Life Imprisonment' },
       ],
-      suggestions: ['Avoid entirely in Bangladesh', 'Know the severe penalties', 'Stay safe'],
+      suggestions: ['Don\'t carry it in Bangladesh', 'It\'s not worth the record', 'Stay safe - avoid entirely'],
     },
     IN: {
       status: 'illegal',
       acts: ['NDPS Act 1985'],
+      casualPunishment: 'Varies by state. Small quantity = 1yr + fine. Commercial quantity = 10–20yrs. Repeated offense = Death Penalty.',
       punishments: [
         { quantity: 'Small Quantity', punishment: '1 year imprisonment + Fine' },
         { quantity: 'Commercial Quantity', punishment: '10-20 years + Fine' },
         { quantity: 'Repeat Offense', punishment: 'Death Penalty possible' },
       ],
-      suggestions: ['Never carry outside home', 'Know state-specific laws vary', 'Seek help if struggling'],
+      suggestions: ['Never carry outside home', 'State laws vary - know your state', 'Seek help if struggling'],
     },
     PK: {
       status: 'illegal',
       acts: ['Control of Narcotic Substances Act'],
+      casualPunishment: 'Possession = Imprisonment + Fine. Trafficking = Life Imprisonment.',
       punishments: [
         { quantity: 'Possession', punishment: 'Imprisonment + Fine' },
         { quantity: 'Trafficking', punishment: 'Life Imprisonment' },
@@ -50,6 +54,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     UK: {
       status: 'illegal',
       acts: ['Misuse of Drugs Act 1971'],
+      casualPunishment: 'Possession = Up to 5 years + Unlimited Fine. Supply = Up to 14 years.',
       punishments: [
         { quantity: 'Possession', punishment: 'Up to 5 years + Unlimited Fine' },
         { quantity: 'Supply', punishment: 'Up to 14 years + Unlimited Fine' },
@@ -59,6 +64,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     US: {
       status: 'decriminalized',
       acts: ['State-specific laws (legal in many states)'],
+      casualPunishment: 'Legal for adult use in many states. Illegal states = Misdemeanor/Felony.',
       punishments: [
         { quantity: 'Legal states', punishment: 'Legal for adult use' },
         { quantity: 'Illegal states', punishment: 'Misdemeanor/Felony' },
@@ -69,16 +75,18 @@ export const legalData: Record<string, SubstanceLegal> = {
   methamphetamine: {
     BD: {
       status: 'illegal',
-      acts: ['Narcotics Control Act 2018 (Strictest)'],
+      acts: ['Narcotics Control Act 2018'],
+      casualPunishment: 'EXTREMELY DANGEROUS. Small amounts = 5+ years. Large amounts = Life or Death Penalty.',
       punishments: [
         { quantity: 'Small Amount', punishment: '5+ years to Life Imprisonment' },
         { quantity: 'Large Amount', punishment: 'Life Imprisonment or DEATH PENALTY' },
       ],
-      suggestions: ['Avoid completely - extreme penalties', 'Death penalty possible for large amounts', 'Seek help immediately'],
+      suggestions: ['AVOID COMPLETELY - extreme penalties', 'Death penalty possible for large amounts', 'Seek help immediately'],
     },
     IN: {
       status: 'illegal',
       acts: ['NDPS Act 1985'],
+      casualPunishment: 'Small quantity = 1-2 years + Fine. Commercial = 10-20 years + Fine.',
       punishments: [
         { quantity: 'Small Quantity', punishment: '1-2 years + Fine' },
         { quantity: 'Commercial', punishment: '10-20 years + Fine' },
@@ -88,6 +96,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     PK: {
       status: 'illegal',
       acts: ['Control of Narcotic Substances Act'],
+      casualPunishment: 'Possession = Imprisonment. Trafficking = Death Penalty possible.',
       punishments: [
         { quantity: 'Possession', punishment: 'Imprisonment' },
         { quantity: 'Trafficking', punishment: 'Death Penalty possible' },
@@ -97,6 +106,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     UK: {
       status: 'illegal',
       acts: ['Misuse of Drugs Act - Class A'],
+      casualPunishment: 'Possession = Up to 7 years + Unlimited Fine. Supply = Up to Life + Unlimited Fine.',
       punishments: [
         { quantity: 'Possession', punishment: 'Up to 7 years + Unlimited Fine' },
         { quantity: 'Supply', punishment: 'Up to Life + Unlimited Fine' },
@@ -106,6 +116,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     US: {
       status: 'illegal',
       acts: ['Controlled Substances Act - Schedule II'],
+      casualPunishment: 'Simple possession = Up to 1 year + Fine. Trafficking = Up to Life + Fine.',
       punishments: [
         { quantity: 'Simple Possession', punishment: 'Up to 1 year + Fine' },
         { quantity: 'Trafficking', punishment: 'Up to Life + Fine' },
@@ -117,6 +128,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     BD: {
       status: 'legal',
       acts: ['Bangladesh Alcohol Act'],
+      casualPunishment: 'Legal for adults. Never drink and drive.',
       punishments: [
         { quantity: 'Legal for adults', punishment: 'Regulated sale' },
       ],
@@ -125,6 +137,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     IN: {
       status: 'legal',
       acts: ['State-specific liquor laws'],
+      casualPunishment: 'Varies by state. Public drinking banned in many states.',
       punishments: [
         { quantity: 'Legal', punishment: 'Varies by state' },
       ],
@@ -133,6 +146,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     PK: {
       status: 'illegal',
       acts: ['Prohibition Enforced in Balochistan'],
+      casualPunishment: 'Prohibited in Balochistan. Fines and imprisonment.',
       punishments: [
         { quantity: 'Prohibited', punishment: 'Fines and imprisonment' },
       ],
@@ -141,6 +155,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     UK: {
       status: 'legal',
       acts: ['Licensing Act 2003'],
+      casualPunishment: 'Legal 18+. Public drinking restricted.',
       punishments: [
         { quantity: 'Legal 18+', punishment: 'Public drinking restricted' },
       ],
@@ -149,6 +164,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     US: {
       status: 'legal',
       acts: ['State alcohol laws'],
+      casualPunishment: 'Legal 21+. DUIs are serious charges.',
       punishments: [
         { quantity: 'Legal 21+', punishment: 'DUIs - serious charges' },
       ],
@@ -159,6 +175,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     BD: {
       status: 'illegal',
       acts: ['Narcotics Control Act'],
+      casualPunishment: 'Possession = Up to Life + Death Penalty possible.',
       punishments: [
         { quantity: 'Possession', punishment: 'Up to Life + Death Penalty' },
       ],
@@ -167,6 +184,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     IN: {
       status: 'illegal',
       acts: ['NDPS Act'],
+      casualPunishment: 'Small = 1yr. Big quantity = 10-20 years + Death.',
       punishments: [
         { quantity: 'Small Quantity', punishment: 'Up to 1 year + Fine' },
         { quantity: 'Traffic/Big', punishment: '10-20 years + Death' },
@@ -176,6 +194,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     PK: {
       status: 'illegal',
       acts: ['Control of Narcotic Substances Act'],
+      casualPunishment: 'Possession = Imprisonment.',
       punishments: [
         { quantity: 'Possession', punishment: 'Imprisonment' },
       ],
@@ -184,6 +203,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     UK: {
       status: 'illegal',
       acts: ['Misuse of Drugs Act - Class A'],
+      casualPunishment: 'Possession = 7 years + Unlimited Fine.',
       punishments: [
         { quantity: 'Possession', punishment: '7 years + Unlimited Fine' },
       ],
@@ -192,6 +212,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     US: {
       status: 'prescription',
       acts: ['Controlled Substances Act'],
+      casualPunishment: 'Must have valid prescription.',
       punishments: [
         { quantity: 'Prescription', punishment: 'Must have prescription' },
       ],
@@ -202,6 +223,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     BD: {
       status: 'legal',
       acts: ['Smoking in Public Places Prohibition Act'],
+      casualPunishment: 'Banned in public places.',
       punishments: [
         { quantity: 'Public smoking', punishment: 'Banned in public places' },
       ],
@@ -210,6 +232,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     IN: {
       status: 'legal',
       acts: ['Cigarettes and Other Tobacco Products Act (COTPA)'],
+      casualPunishment: 'Public smoking banned + penalties.',
       punishments: [
         { quantity: 'Public smoking', punishment: 'Ban + penalties' },
       ],
@@ -218,6 +241,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     PK: {
       status: 'legal',
       acts: ['Prohibition on smoking in public places'],
+      casualPunishment: 'Public smoking = Fines.',
       punishments: [
         { quantity: 'Public smoking', punishment: 'Fines' },
       ],
@@ -226,6 +250,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     UK: {
       status: 'legal',
       acts: ['Health Act 2006', 'Standardized Packaging Regulations'],
+      casualPunishment: 'Taxed + age restricted.',
       punishments: [
         { quantity: 'Legal', punishment: 'Taxed + age restricted' },
       ],
@@ -234,6 +259,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     US: {
       status: 'legal',
       acts: ['State and federal regulations'],
+      casualPunishment: 'Age 21+ restrictions apply.',
       punishments: [
         { quantity: 'Legal', punishment: 'Age 21+ restrictions' },
       ],
@@ -244,6 +270,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     BD: {
       status: 'prescription',
       acts: ['Drugs and Cosmetics Act'],
+      casualPunishment: 'Prescription required.',
       punishments: [
         { quantity: 'Prescription', punishment: 'Required' },
       ],
@@ -252,6 +279,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     IN: {
       status: 'prescription',
       acts: ['Drugs and Cosmetics Act'],
+      casualPunishment: 'Prescription required.',
       punishments: [
         { quantity: 'Prescription', punishment: 'Required' },
       ],
@@ -260,6 +288,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     PK: {
       status: 'prescription',
       acts: ['Drugs Act'],
+      casualPunishment: 'Prescription required.',
       punishments: [
         { quantity: 'Prescription', punishment: 'Required' },
       ],
@@ -268,6 +297,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     UK: {
       status: 'prescription',
       acts: ['Misuse of Drugs Act - Class C'],
+      casualPunishment: 'Controlled - prescription only.',
       punishments: [
         { quantity: 'Prescription', punishment: 'Controlled - prescription only' },
       ],
@@ -276,6 +306,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     US: {
       status: 'prescription',
       acts: ['Controlled Substances Act - Schedule IV'],
+      casualPunishment: 'Trackable + prescription required.',
       punishments: [
         { quantity: 'Prescription', punishment: 'Trackable + prescription' },
       ],
@@ -286,6 +317,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     BD: {
       status: 'illegal',
       acts: ['Narcotics Control Act'],
+      casualPunishment: 'Possession = Up to Life.',
       punishments: [
         { quantity: 'Possession', punishment: 'Up to Life' },
       ],
@@ -294,6 +326,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     IN: {
       status: 'illegal',
       acts: ['NDPS Act'],
+      casualPunishment: 'Small = 1yr + Fine. Commercial = 10-20 years + Fine.',
       punishments: [
         { quantity: 'Small', punishment: '1 year + Fine' },
         { quantity: 'Commercial', punishment: '10-20 years + Fine' },
@@ -303,6 +336,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     PK: {
       status: 'illegal',
       acts: ['Control of Narcotic Substances Act'],
+      casualPunishment: 'Possession = Imprisonment.',
       punishments: [
         { quantity: 'Possession', punishment: 'Imprisonment' },
       ],
@@ -311,6 +345,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     UK: {
       status: 'illegal',
       acts: ['Misuse of Drugs Act - Class A'],
+      casualPunishment: 'Possession = 7 years + Unlimited Fine.',
       punishments: [
         { quantity: 'Possession', punishment: '7 years + Unlimited Fine' },
       ],
@@ -319,6 +354,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     US: {
       status: 'illegal',
       acts: ['Controlled Substances Act - Schedule II'],
+      casualPunishment: 'Possession = Up to Life + Fine.',
       punishments: [
         { quantity: 'Possession', punishment: 'Up to Life + Fine' },
       ],
@@ -329,6 +365,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     UK: {
       status: 'illegal',
       acts: ['Misuse of Drugs Act - Class A'],
+      casualPunishment: 'Possession = 7 years + Unlimited Fine.',
       punishments: [
         { quantity: 'Possession', punishment: '7 years + Unlimited Fine' },
       ],
@@ -337,6 +374,7 @@ export const legalData: Record<string, SubstanceLegal> = {
     US: {
       status: 'illegal',
       acts: ['Controlled Substances Act - Schedule I'],
+      casualPunishment: 'First offense = Up to 1 year + Fine.',
       punishments: [
         { quantity: 'Possession', punishment: 'Up to 1 year (first) + Fine' },
       ],

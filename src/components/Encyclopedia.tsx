@@ -99,6 +99,15 @@ export default function Encyclopedia() {
               </ul>
             </div>
 
+            {legalInfo.casualPunishment && (
+              <div className="card" style={{ marginBottom: '16px', background: 'var(--color-warning)', padding: '16px' }}>
+                <h4 style={{ margin: '0 0 8px 0', color: 'white' }}>⚠️ Quick Info</h4>
+                <p style={{ margin: 0, color: 'white', fontSize: '0.9rem', fontWeight: 600 }}>
+                  {legalInfo.casualPunishment}
+                </p>
+              </div>
+            )}
+
             <div className="card" style={{ marginBottom: '16px' }}>
               <h4 style={{ margin: '0 0 12px 0' }}>⚠️ Legal Punishment Table</h4>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem' }}>
