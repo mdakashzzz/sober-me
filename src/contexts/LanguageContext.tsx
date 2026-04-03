@@ -12,7 +12,7 @@ interface LanguageContextType {
 
 const translations: Record<Language, Record<string, string>> = {
   en: {
-    'app.name': 'Sober Me',
+    'app.name': 'Unity Bridge',
     'app.tagline': 'Your Path to Healing',
     'mode.selection': 'Choose Your Path',
     'mode.recovery': 'Recovery & Growth',
@@ -89,6 +89,7 @@ const translations: Record<Language, Record<string, string>> = {
     'substance.ketamine': 'Ketamine',
     'substance.ghb': 'GHB',
     'substance.inhalants': 'Inhalants',
+    'substance.meth': 'Methamphetamine',
   },
   bn: {
     'app.name': 'ইউনিটি ব্রিজ',
@@ -168,6 +169,7 @@ const translations: Record<Language, Record<string, string>> = {
     'substance.ketamine': 'কেটামাইন',
     'substance.ghb': 'জিএইচবি',
     'substance.inhalants': 'ইনহেল্যান্ট',
+    'substance.meth': 'মেথামফিটামিন',
   },
   hi: {
     'app.name': 'यूनिटी ब्रिज',
@@ -247,6 +249,7 @@ const translations: Record<Language, Record<string, string>> = {
     'substance.ketamine': 'केटामाइन',
     'substance.ghb': 'जीएचबी',
     'substance.inhalants': 'इनहेलेंट',
+    'substance.meth': 'मेथैम्फेटामाइन',
   },
   ur: {
     'app.name': 'یونٹی برج',
@@ -326,6 +329,7 @@ const translations: Record<Language, Record<string, string>> = {
     'substance.ketamine': 'کیٹامن',
     'substance.ghb': 'جی ایچ بی',
     'substance.inhalants': 'انہیلینٹس',
+    'substance.meth': 'میتھایمفیٹامائن',
   },
 };
 

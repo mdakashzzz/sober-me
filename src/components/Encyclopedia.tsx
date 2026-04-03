@@ -100,12 +100,23 @@ export default function Encyclopedia() {
             </div>
 
             <div className="card" style={{ marginBottom: '16px' }}>
-              <h4 style={{ margin: '0 0 12px 0' }}>⚠️ Penalties</h4>
-              <ul style={{ margin: 0, paddingLeft: '16px' }}>
-                {legalInfo.penalties.map((penalty, i) => (
-                  <li key={i} style={{ marginBottom: '4px' }}>{penalty}</li>
-                ))}
-              </ul>
+              <h4 style={{ margin: '0 0 12px 0' }}>⚠️ Legal Punishment Table</h4>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem' }}>
+                <thead>
+                  <tr style={{ background: 'var(--color-primary)', color: 'white' }}>
+                    <th style={{ padding: '8px', textAlign: 'left' }}>Quantity</th>
+                    <th style={{ padding: '8px', textAlign: 'left' }}>Punishment</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {legalInfo.punishments.map((p, i) => (
+                    <tr key={i} style={{ background: i % 2 === 0 ? 'var(--color-background)' : 'white' }}>
+                      <td style={{ padding: '8px' }}>{p.quantity}</td>
+                      <td style={{ padding: '8px', color: 'var(--color-danger)', fontWeight: 600 }}>{p.punishment}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
 
             <div className="card" style={{ marginBottom: '16px', background: 'var(--color-primary)' }}>
@@ -224,6 +235,17 @@ export default function Encyclopedia() {
               ))}
             </div>
           </div>
+
+          {selectedSubstance.harmReduction && (
+            <div className="card" style={{ marginBottom: '16px', background: 'var(--color-primary)' }}>
+              <h4 style={{ margin: '0 0 12px 0', color: 'white' }}>🛡️ Harm Reduction</h4>
+              <ul style={{ margin: 0, paddingLeft: '16px', color: 'white' }}>
+                {selectedSubstance.harmReduction.map((hr, i) => (
+                  <li key={i} style={{ marginBottom: '8px', color: 'white' }}>{hr}</li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <button
             onClick={() => handleLegalView(selectedSubstance)}
