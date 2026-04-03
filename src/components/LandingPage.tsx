@@ -75,13 +75,11 @@ export default function LandingPage({ onSignIn }: LandingPageProps) {
         
         <button
           onClick={() => setAppMode('recovery')}
-          disabled={!country}
           className="card"
           style={{
             width: '100%',
             textAlign: 'left',
-            cursor: country ? 'pointer' : 'not-allowed',
-            opacity: country ? 1 : 0.5,
+            cursor: 'pointer',
             marginBottom: '16px',
             border: 'none',
           }}
@@ -101,13 +99,11 @@ export default function LandingPage({ onSignIn }: LandingPageProps) {
 
         <button
           onClick={() => setAppMode('harmReduction')}
-          disabled={!country}
           className="card"
           style={{
             width: '100%',
             textAlign: 'left',
-            cursor: country ? 'pointer' : 'not-allowed',
-            opacity: country ? 1 : 0.5,
+            cursor: 'pointer',
             border: 'none',
           }}
         >
