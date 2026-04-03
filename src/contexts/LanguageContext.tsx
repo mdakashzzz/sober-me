@@ -12,7 +12,7 @@ interface LanguageContextType {
 
 const translations: Record<Language, Record<string, string>> = {
   en: {
-    'app.name': 'Unity Bridge',
+    'app.name': 'Sober Me',
     'app.tagline': 'Your Path to Healing',
     'mode.selection': 'Choose Your Path',
     'mode.recovery': 'Recovery & Growth',

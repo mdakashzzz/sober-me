@@ -11,7 +11,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Unity Bridge - Global Harm Reduction & Recovery",
+  title: "Sober Me - Global Harm Reduction & Recovery",
   description: "A compassionate harm reduction and recovery support platform",
   manifest: "/manifest.json",
 };

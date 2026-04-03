@@ -18,7 +18,7 @@ export default function LandingPage() {
   return (
     <main className="page-content">
       <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-        <div style={{ fontSize: '4rem', marginBottom: '16px' }}>🌉</div>
+        <div style={{ fontSize: '4rem', marginBottom: '16px' }}>🌱</div>
         <h2 style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--color-primary)', marginBottom: '8px' }}>
           {t('app.name')}
         </h2>
